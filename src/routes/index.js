@@ -2,6 +2,8 @@ import MainRoot from "../Pages/Client/MainRoot";
 import Home from "../Pages/Client/Home";
 import About from "../Pages/Client/About";
 import Products from "../Pages/Client/Products";
+import Basket from "../Pages/Client/Basket";
+import Checkout from "../Pages/Client/Checkout";
 import AdminRoot from "../Pages/Admin/AdminRoot";
 import Dashboard from "../Pages/Admin/Dashboard";
 import AddProducts from "../Pages/Admin/AddProducts";
@@ -16,6 +18,8 @@ export const ROUTES = [
       { index: true, element: <Home /> },
       { path: "about", element: <About /> },
       { path: "products", element: <Products /> },
+      { path: "basket", element: <Basket /> },
+      { path: "checkout", element: <Checkout /> },
     ],
   },
   {
