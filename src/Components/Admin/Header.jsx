@@ -5,7 +5,7 @@ import { Flex, Heading, HStack, Button } from "@chakra-ui/react";
 const linkStyle = ({ isActive }) => ({ fontWeight: isActive ? 700 : 400, color: "white" });
 
 const Header = () => (
-  <Flex as="header" bg="gray.800" color="white" px={8} py={4} justify="space-between" align="center" wrap="wrap" gap={3}>
+  <Flex as="header" bg="brand.800" color="white" px={8} py={4} justify="space-between" align="center" wrap="wrap" gap={3}>
     <Heading size="md">TechShop Admin</Heading>
     <HStack spacing={6}>
       <NavLink to="/admin" end style={linkStyle}>Dashboard</NavLink>

@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-import { Box, Heading, Table, Thead, Tbody, Tr, Th, Td, TableContainer, Image, Button, Text } from "@chakra-ui/react";
+import { Link } from "react-router-dom";
+import { Box, Heading, Table, Thead, Tbody, Tr, Th, Td, TableContainer, Image, Button, Text, HStack } from "@chakra-ui/react";
+import { EditIcon } from "@chakra-ui/icons";
 import { getProducts, deleteProduct } from "../../api";
 
 const ProductsTable = () => {
@@ -31,7 +33,12 @@ const ProductsTable = () => {
                   <Td>{p.name}</Td>
                   <Td>{p.category}</Td>
                   <Td isNumeric>${p.price}</Td>
-                  <Td><Button size="sm" colorScheme="red" variant="outline" onClick={() => handleDelete(p.id)}>Delete</Button></Td>
+                  <Td>
+                    <HStack justify="flex-end">
+                      <Button as={Link} to={`/admin/editproduct/${p.id}`} size="sm" colorScheme="brand" leftIcon={<EditIcon />}>Edit</Button>
+                      <Button size="sm" colorScheme="red" variant="outline" onClick={() => handleDelete(p.id)}>Delete</Button>
+                    </HStack>
+                  </Td>
                 </Tr>
               ))}
             </Tbody>

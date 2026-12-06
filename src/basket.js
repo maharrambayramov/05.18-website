@@ -1,12 +1,23 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { getProducts } from "./api";
 
 // Basket store. Like the products, it is kept in localStorage so it
 // survives a page reload. Each item: { id, name, price, image, qty }.
 const STORAGE_KEY = "shop-basket";
 
+// Refresh name, price and image from the products list, so edits made
+// in the admin panel also show up in the basket.
+const withLatestDetails = (items) => {
+  const products = getProducts();
+  return items.map((item) => {
+    const p = products.find((x) => x.id === item.id);
+    return p ? { ...item, name: p.name, price: p.price, image: p.image } : item;
+  });
+};
+
 const load = () => {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    return withLatestDetails(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []);
   } catch {
     return [];
   }
@@ -36,11 +47,14 @@ export const BasketProvider = ({ children }) => {
 
   const clear = () => setItems([]);
 
+  // Call after a product is edited
+  const refresh = () => setItems((prev) => withLatestDetails(prev));
+
   const count = items.reduce((sum, i) => sum + i.qty, 0);
   const total = items.reduce((sum, i) => sum + i.qty * i.price, 0);
 
   return (
-    <BasketContext.Provider value={{ items, add, setQty, remove, clear, count, total }}>
+    <BasketContext.Provider value={{ items, add, setQty, remove, clear, refresh, count, total }}>
       {children}
     </BasketContext.Provider>
   );

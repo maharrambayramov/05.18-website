@@ -42,7 +42,7 @@ const Checkout = () => {
         <Text mb={8} color="gray.600">
           We received your order ({order.count} product{order.count > 1 ? "s" : ""}, total {money(order.total)}).
         </Text>
-        <Button as={Link} to="/products" colorScheme="teal">Back to shop</Button>
+        <Button as={Link} to="/products" colorScheme="brand">Back to shop</Button>
       </Container>
     );
   }
@@ -52,7 +52,7 @@ const Checkout = () => {
       <Container maxW="2xl" py={16} textAlign="center">
         <Heading mb={4}>Nothing to check out</Heading>
         <Text mb={8} color="gray.600">Your basket is empty.</Text>
-        <Button as={Link} to="/products" colorScheme="teal">Browse products</Button>
+        <Button as={Link} to="/products" colorScheme="brand">Browse products</Button>
       </Container>
     );
   }
@@ -84,7 +84,7 @@ const Checkout = () => {
               <Textarea {...register("address")} />
               <FormErrorMessage>{errors.address?.message}</FormErrorMessage>
             </FormControl>
-            <Button type="submit" colorScheme="teal" size="lg" isLoading={isSubmitting}>
+            <Button type="submit" colorScheme="brand" size="lg" isLoading={isSubmitting}>
               Place order ({money(total)})
             </Button>
           </Stack>
@@ -105,7 +105,7 @@ const Checkout = () => {
             <Heading size="sm">Total</Heading>
             <Heading size="sm">{money(total)}</Heading>
           </Flex>
-          <Button as={Link} to="/basket" variant="link" colorScheme="teal" mt={4}>Edit basket</Button>
+          <Button as={Link} to="/basket" variant="link" colorScheme="brand" mt={4}>Edit basket</Button>
         </Box>
       </SimpleGrid>
     </Container>

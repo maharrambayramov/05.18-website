@@ -14,7 +14,7 @@ const Basket = () => {
       <Container maxW="3xl" py={16} textAlign="center">
         <Heading mb={4}>Your basket is empty</Heading>
         <Text mb={8} color="gray.600">Add some products and they will show up here.</Text>
-        <Button as={Link} to="/products" colorScheme="teal">Browse products</Button>
+        <Button as={Link} to="/products" colorScheme="brand">Browse products</Button>
       </Container>
     );
   }
@@ -51,7 +51,7 @@ const Basket = () => {
         <Heading size="md">Total: {money(total)}</Heading>
         <HStack>
           <Button as={Link} to="/products" variant="outline">Continue shopping</Button>
-          <Button as={Link} to="/checkout" colorScheme="teal">Proceed to checkout</Button>
+          <Button as={Link} to="/checkout" colorScheme="brand">Proceed to checkout</Button>
         </HStack>
       </Flex>
     </Container>

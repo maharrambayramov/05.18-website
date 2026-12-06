@@ -28,6 +28,7 @@ export const ROUTES = [
     children: [
       { index: true, element: <Dashboard /> },
       { path: "addproduct", element: <AddProducts /> },
+      { path: "editproduct/:id", element: <AddProducts /> },
       { path: "productstable", element: <ProductsTable /> },
     ],
   },

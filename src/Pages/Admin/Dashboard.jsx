@@ -30,7 +30,7 @@ const Dashboard = () => {
         ))}
       </SimpleGrid>
       <HStack>
-        <Button as={Link} to="/admin/addproduct" colorScheme="teal">Add product</Button>
+        <Button as={Link} to="/admin/addproduct" colorScheme="brand">Add product</Button>
         <Button as={Link} to="/admin/productstable">Manage products</Button>
       </HStack>
     </>
