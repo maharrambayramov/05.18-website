@@ -7,41 +7,24 @@ import Dashboard from "../Pages/Admin/Dashboard";
 import AddProducts from "../Pages/Admin/AddProducts";
 import ProductsTable from "../Pages/Admin/ProductsTable";
 
+// Child paths are relative to their parent: /admin, /admin/addproduct, ...
 export const ROUTES = [
   {
-    path: "",
+    path: "/",
     element: <MainRoot />,
     children: [
-      {
-        path: "",
-        element: <Home />,
-      },
-      {
-        path: "/about",
-        element: <About />,
-      },
-      {
-        path: "/products",
-        element: <Products />,
-      },
+      { index: true, element: <Home /> },
+      { path: "about", element: <About /> },
+      { path: "products", element: <Products /> },
     ],
   },
   {
     path: "/admin",
     element: <AdminRoot />,
     children: [
-      {
-        path: "admin/admin",
-        element: <Dashboard />,
-      },
-      {
-        path: "admin/addproduct",
-        element: <AddProducts />,
-      },
-      {
-        path: "admin/productstable",
-        element: <ProductsTable />,
-      },
+      { index: true, element: <Dashboard /> },
+      { path: "addproduct", element: <AddProducts /> },
+      { path: "productstable", element: <ProductsTable /> },
     ],
   },
 ];

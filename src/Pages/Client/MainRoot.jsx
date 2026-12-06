@@ -1,14 +1,13 @@
-import React from 'react'
-import Header from '../../Components/Client/Header'
-import { Outlet } from 'react-router-dom'
+import React from "react";
+import { Outlet } from "react-router-dom";
+import { Box } from "@chakra-ui/react";
+import Header from "../../Components/Client/Header";
 
-const MainRoot = () => {
-  return (
-    <div>
-      <Header />
-      <Outlet />
-    </div>
-  )
-}
+const MainRoot = () => (
+  <Box minH="100vh" bg="gray.50">
+    <Header />
+    <Outlet />
+  </Box>
+);
 
-export default MainRoot
+export default MainRoot;

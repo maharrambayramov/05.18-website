@@ -1,78 +1,43 @@
-import React, { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { index } from "../../Schema";
-import axios from "axios";
-import {
-  Table,
-  Thead,
-  Tbody,
-  Tfoot,
-  Tr,
-  Th,
-  Td,
-  TableCaption,
-  TableContainer,
-} from "@chakra-ui/react";
+import React, { useState } from "react";
+import { Container, Heading, SimpleGrid, Input, Select, Flex, Text } from "@chakra-ui/react";
+import { getProducts } from "../../api";
+import ProductCard from "../../Components/Shared/ProductCard";
 
 const Products = () => {
-  const [products1, setProducts1] = useState([]);
+  const [products] = useState(getProducts);
+  const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("name");
 
-  const { register, handleSubmit, getValues } = useForm({
-    resolver: yupResolver(index),
-  });
+  const categories = [...new Set(products.map((p) => p.category))];
+  const [category, setCategory] = useState("");
 
-  const postData = async () => {
-    const values = getValues();
-    console.log(values);
-    await axios.post("http://localhost:5050/users", {
-      name: values.name,
-      price: values.unitPrice,
-    });
-  };
-  useEffect(() => {
-    const getData = async () => {
-      const res = await axios.get("http://localhost:5050/users");
-      setProducts1(res.data);
-    };
-    getData();
-  }, []);
-
-  // const handleChanged = (e) => {
-  //   setProducts1(e.target.value);
-  // };
+  const shown = products
+    .filter((p) => p.name.toLowerCase().includes(search.toLowerCase()))
+    .filter((p) => !category || p.category === category)
+    .sort((a, b) => (sort === "name" ? a.name.localeCompare(b.name) : sort === "low" ? a.price - b.price : b.price - a.price));
 
   return (
-    <div>
-      <form onSubmit={handleSubmit(postData)}>
-        <label>Name</label>
-        <input type="text" {...register("name")} />
-        <label>Price</label>
-        <input type="text" {...register("price")} />
-        <button type="submit">submit</button>
-      </form>
-      {products1 &&
-        products1.map((d) => (
-          <TableContainer>
-            <Table size="sm">
-              <Thead>
-                <Tr>
-                  <Th>Name</Th>
-                  <Th>Id</Th>
-                  <Th>Password</Th>
-                </Tr>
-              </Thead>
-              <Tbody>
-                <Tr>
-                  <Td>{d.username}</Td>
-                  <Td>{d._id}</Td>
-                  <Td>{d.password}</Td>
-                </Tr>
-              </Tbody>
-            </Table>
-          </TableContainer>
-        ))}
-    </div>
+    <Container maxW="6xl" py={10}>
+      <Heading mb={6}>All products</Heading>
+      <Flex gap={4} mb={6} wrap="wrap">
+        <Input placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} maxW="300px" bg="white" />
+        <Select placeholder="All categories" value={category} onChange={(e) => setCategory(e.target.value)} maxW="200px" bg="white">
+          {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+        </Select>
+        <Select value={sort} onChange={(e) => setSort(e.target.value)} maxW="200px" bg="white">
+          <option value="name">Sort: name</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </Select>
+      </Flex>
+      {shown.length === 0 ? (
+        <Text>No products found.</Text>
+      ) : (
+        <SimpleGrid columns={{ base: 1, sm: 2, md: 3 }} spacing={6}>
+          {shown.map((p) => <ProductCard key={p.id} product={p} />)}
+        </SimpleGrid>
+      )}
+    </Container>
   );
 };
 

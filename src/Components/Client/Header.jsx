@@ -1,25 +1,19 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React from "react";
+import { NavLink } from "react-router-dom";
+import { Flex, Heading, HStack, Button } from "@chakra-ui/react";
 
-const Header = () => {
-    return (
-        <div className="contain">
-            <h1>Logo</h1>
-            <nav>
-                <ul>
-                    <li>
-                        <Link to={"/"}> Home</Link>
-                    </li>
-                    <li>
-                        <Link to={"/about"}> About</Link>
-                    </li>
-                    <li>
-                        <Link to={"/products"}> Products</Link>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-    )
-}
+const linkStyle = ({ isActive }) => ({ fontWeight: isActive ? 700 : 400, color: "white" });
 
-export default Header
+const Header = () => (
+  <Flex as="header" bg="teal.600" color="white" px={8} py={4} justify="space-between" align="center" wrap="wrap" gap={3}>
+    <Heading size="md">TechShop</Heading>
+    <HStack spacing={6}>
+      <NavLink to="/" end style={linkStyle}>Home</NavLink>
+      <NavLink to="/about" style={linkStyle}>About</NavLink>
+      <NavLink to="/products" style={linkStyle}>Products</NavLink>
+      <Button as={NavLink} to="/admin" size="sm" colorScheme="whiteAlpha">Admin</Button>
+    </HStack>
+  </Flex>
+);
+
+export default Header;
